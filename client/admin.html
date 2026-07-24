@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <h1>
+            Admin Dashboard
+        </h1>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <h2 class="dashboard-title">
+        All Complaints
+    </h2>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Update</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody id="complaintTable">
+
+        </tbody>
+
+
+    </table>
+
+
+</div>
+
+
+<script src="js/admin.js"></script>
+
+</body>
+
+</html>

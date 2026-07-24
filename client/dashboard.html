@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <h1>Online Complaint Registration System</h1>
+
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Welcome -->
+    <h2 class="dashboard-title">User Dashboard</h2>
+
+    <p id="welcome"></p>
+
+    <!-- Dashboard Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Resolved</h3>
+            <h2 id="resolvedCount">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-group">
+
+        <button onclick="window.location.href='complaint.html'">
+            Submit Complaint
+        </button>
+
+    </div>
+
+    <!-- Complaint Table -->
+    <table>
+
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="complaintTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -6,7 +6,7 @@ A full-stack web application developed using the MERN stack that allows users to
 
 ## 📌 Features
 
-### User
+### 👤 User
 - User Registration
 - User Login
 - Submit Complaints
@@ -15,7 +15,7 @@ A full-stack web application developed using the MERN stack that allows users to
 - User Dashboard
 - Logout
 
-### Admin
+### 👨‍💼 Admin
 - View All Complaints
 - Update Complaint Status
 - Manage Complaints through Admin Dashboard
@@ -28,6 +28,7 @@ A full-stack web application developed using the MERN stack that allows users to
 - HTML5
 - CSS3
 - JavaScript
+- Vite
 
 ### Backend
 - Node.js
@@ -76,46 +77,37 @@ OnlineComplaintSystem
 
 ---
 
-## 🚀 Installation
+# 🚀 Installation & Setup
 
-### Clone the Repository
+## 1. Clone Repository
 
 ```bash
 git clone https://github.com/8019387990/OnlineComplaintSystem.git
 ```
 
-### Go to Project Folder
+## 2. Go to Project Folder
 
 ```bash
 cd OnlineComplaintSystem
 ```
 
-### Install Backend Dependencies
+---
+
+# ⚙️ Backend Setup
+
+Navigate to server folder:
 
 ```bash
 cd server
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-### Start Backend Server
-
-```bash
-npm start
-```
-
-### Install Frontend Dependencies (if using Vite)
-
-```bash
-cd ../client
-npm install
-npm run dev
-```
-
----
-
-## 🔐 Environment Variables
-
-Create a `.env` file inside the `server` folder.
+Create `.env` file inside the server folder:
 
 ```
 PORT=5000
@@ -123,9 +115,110 @@ MONGO_URI=Your_MongoDB_Connection_String
 JWT_SECRET=Your_JWT_Secret
 ```
 
+Start backend server:
+
+```bash
+npm start
+```
+
+Backend will run at:
+
+```
+http://localhost:5000/
+```
+
 ---
 
-## 📸 Screenshots
+# 💻 Frontend Setup
+
+Open another terminal.
+
+Navigate to client folder:
+
+```bash
+cd client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start frontend application:
+
+```bash
+npm run dev
+```
+
+Frontend will run at:
+
+```
+http://localhost:5173/
+```
+
+Open the above URL in your browser to view the application.
+
+---
+
+# 🌐 Localhost Output
+
+## Client Side (Frontend)
+
+```
+http://localhost:5173/
+```
+
+Pages available:
+
+- Register Page
+- Login Page
+- User Dashboard
+- Complaint Registration Form
+- Admin Dashboard
+
+
+## Server Side (Backend API)
+
+```
+http://localhost:5000/
+```
+
+---
+
+# 🔗 API Endpoints
+
+## Authentication
+
+Register User:
+
+```
+POST http://localhost:5000/api/auth/register
+```
+
+Login User:
+
+```
+POST http://localhost:5000/api/auth/login
+```
+
+## Complaints
+
+Get Complaints:
+
+```
+GET http://localhost:5000/api/complaints
+```
+
+Submit Complaint:
+
+```
+POST http://localhost:5000/api/complaints
+```
+
+---
+
+# 📸 Screenshots
 
 Add screenshots of:
 
@@ -138,7 +231,7 @@ Add screenshots of:
 
 ---
 
-## 🌟 Future Enhancements
+# 🌟 Future Enhancements
 
 - Email Notifications
 - Complaint Search
@@ -148,14 +241,16 @@ Add screenshots of:
 
 ---
 
-## 👩‍💻 Author
+# 👩‍💻 Author
 
 **Bukya Nandini**
 
-- GitHub: https://github.com/8019387990
+GitHub:
+
+https://github.com/8019387990
 
 ---
 
-## 📄 License
+# 📄 License
 
 This project is developed for educational purposes.

@@ -437,3 +437,68 @@ select{
     border-radius:20px;
     font-weight:bold;
 }
+/* ===== Final UI Improvements ===== */
+
+/* Smooth page loading */
+body{
+    color:#333;
+}
+
+/* Dashboard table hover */
+table tbody tr{
+    transition:0.3s;
+}
+
+table tbody tr:hover{
+    background:#eaf2ff;
+}
+
+/* Admin dropdown */
+select{
+    background:white;
+    cursor:pointer;
+}
+
+/* Better cards */
+.card{
+    background:linear-gradient(135deg,#0d6efd,#084298);
+}
+
+.card h2{
+    font-size:32px;
+}
+
+/* Status badges */
+.status-pending,
+.status-progress,
+.status-resolved{
+    display:inline-block;
+}
+
+
+/* Responsive Design */
+@media(max-width:768px){
+
+    .dashboard-container{
+        width:95%;
+        padding:15px;
+    }
+
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+
+
+    .container{
+        width:90%;
+    }
+
+
+    .dashboard-header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+}

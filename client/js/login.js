@@ -1,35 +1,49 @@
-console.log("Login JS loaded");
-function login() {
+async function login(){
 
     const user = {
         email: document.getElementById("email").value,
         password: document.getElementById("password").value
     };
 
-    fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(user)
-    })
-    .then(res => res.json())
-    .then(data => {
+    console.log("Login User:", user);
 
-        if (data.token) {
+    try {
 
-            localStorage.setItem("token", data.token);
-            localStorage.setItem("userId", data.user._id);
-            localStorage.setItem("userName", data.user.name);
+        const response = await fetch(
+            "http://localhost:5000/api/auth/login",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify(user)
+            }
+        );
+
+        const data = await response.json();
+
+        console.log(data);
+
+        if(response.ok){
 
             alert("Login Successful");
 
+            localStorage.setItem("token", data.token);
+
             window.location.href = "dashboard.html";
 
-        } else {
+        }
+        else{
+
             alert(data.message);
+
         }
 
-    })
-    .catch(error => console.log(error));
+    }
+    catch(error){
+
+        console.log(error);
+        alert("Server Error");
+
+    }
 }

@@ -1,18 +1,22 @@
-loadComplaints();
+async function loadComplaints() {
 
-function loadComplaints() {
+    try {
 
-    fetch("http://localhost:5000/api/complaints")
-    .then(res => res.json())
-    .then(data => {
+        const response = await fetch(
+            "http://localhost:5000/api/complaints"
+        );
+
+        const data = await response.json();
 
         const table = document.getElementById("complaintTable");
 
         table.innerHTML = "";
 
+
         data.forEach(complaint => {
 
             table.innerHTML += `
+
             <tr>
 
                 <td>${complaint.title}</td>
@@ -21,61 +25,116 @@ function loadComplaints() {
 
                 <td>${complaint.category}</td>
 
-                <td>${complaint.status}</td>
+                <td>
+                    <span>
+                    ${complaint.status}
+                    </span>
+                </td>
+
 
                 <td>
 
-                    <select onchange="updateStatus('${complaint._id}', this.value)">
+                    <select 
+                    onchange="updateStatus('${complaint._id}', this.value)">
 
-                        <option value="">Select</option>
+                        <option value="">
+                        Change Status
+                        </option>
 
-                        <option value="Pending">Pending</option>
+                        <option value="Pending">
+                        Pending
+                        </option>
 
-                        <option value="In Progress">In Progress</option>
+                        <option value="In Progress">
+                        In Progress
+                        </option>
 
-                        <option value="Resolved">Resolved</option>
+                        <option value="Resolved">
+                        Resolved
+                        </option>
 
                     </select>
 
                 </td>
 
+
             </tr>
+
             `;
 
         });
 
-    });
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Failed to load complaints");
+
+    }
 
 }
 
 
-function updateStatus(id, status){
 
-    fetch(`http://localhost:5000/api/complaints/${id}`,{
+async function updateStatus(id, status){
 
-        method:"PUT",
 
-        headers:{
-            "Content-Type":"application/json"
-        },
+    if(status === ""){
+        return;
+    }
 
-        body:JSON.stringify({
-            status:status
-        })
 
-    })
+    try{
 
-    .then(res=>res.json())
 
-    .then(data=>{
+        const response = await fetch(
+
+            `http://localhost:5000/api/complaints/${id}`,
+
+            {
+
+                method:"PUT",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+
+                    status:status
+
+                })
+
+            }
+
+        );
+
+
+        const data = await response.json();
+
 
         alert(data.message);
 
+
         loadComplaints();
 
-    });
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        alert("Status update failed");
+
+    }
+
 
 }
+
+
+
 function logout(){
 
     localStorage.clear();
@@ -83,3 +142,7 @@ function logout(){
     window.location.href="login.html";
 
 }
+
+
+
+loadComplaints();

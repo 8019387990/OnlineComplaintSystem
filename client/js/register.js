@@ -1,37 +1,44 @@
-function register(){
+function register() {
 
-const user = {
-    name: document.getElementById("name").value,
-    email: document.getElementById("email").value,
-    phone: document.getElementById("phone").value,
-    password: document.getElementById("password").value
-};
+    const user = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        password: document.getElementById("password").value.trim()
+    };
 
-
-fetch("http://localhost:5000/api/auth/register",{
-
-    method:"POST",
-
-    headers:{
-        "Content-Type":"application/json"
-    },
-
-    body:JSON.stringify(user)
-
-})
-
-.then(res=>res.json())
-
-.then(data=>{
-
-    alert(data.message);
-
-    if(data.message==="User Registered Successfully"){
-        window.location.href="login.html";
+    // Validation
+    if (!user.name || !user.email || !user.phone || !user.password) {
+        alert("Please fill all fields");
+        return;
     }
 
-})
+    console.log("Sending User:", user);
 
-.catch(error=>console.log(error));
+    fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    })
+    .then(async (response) => {
+
+        const data = await response.json();
+
+        console.log("Server Response:", data);
+
+        alert(data.message);
+
+        if (response.ok) {
+            alert("Going to Login Page...");
+            window.location.href = "./login.html";
+        }
+
+    })
+    .catch((error) => {
+        console.error("Error:", error);
+        alert("Registration Failed!\n" + error.message);
+    });
 
 }
